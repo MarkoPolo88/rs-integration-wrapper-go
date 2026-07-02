@@ -85,7 +85,7 @@ type WayBill struct {
 
 	ID             int
 	Type           enum.WayBillTypes
-	BuyerTin       *int
+	BuyerTin       *string
 	CheckBuyerTin  *int
 	BuyerName      *string
 	StartAddress   string
@@ -168,7 +168,7 @@ func (w *WayBill) Transfer() string {
         `,
 		subWayBills.String(), goods.String(), woods.String(),
 		w.ID, int(w.Type),
-		intPtr(w.BuyerTin), intPtr(w.CheckBuyerTin), strPtr(w.BuyerName),
+		strPtr(w.BuyerTin), intPtr(w.CheckBuyerTin), strPtr(w.BuyerName),
 		w.StartAddress, w.EndAddress,
 		strPtr(w.DriverTin), citizenPtr(w.CheckDriverTin), strPtr(w.DriverName),
 		floatPtr(w.TransportCoast), strPtr(w.ReceptionInfo), strPtr(w.ReceiverInfo),
